@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie Interactive</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    figure { display: inline-block; margin: 15px; }
+    img { width: 200px; height: auto; border: 2px solid transparent; transition: border 0.3s; }
+    img.highlight { border-color: red; }
+  </style>
+</head>
+<body>
+
+<h1>Galerie de Photos Interactive</h1>
+
+<figure>
+  <img src="photo1.jpg" alt="Montagne enneigée">
+  <figcaption>Montagne</figcaption>
+</figure>
+
+<figure>
+  <img src="photo2.jpg" alt="Plage au coucher du soleil">
+  <figcaption>Plage</figcaption>
+</figure>
+
+<figure>
+  <img src="photo3.jpg" alt="Forêt en automne">
+  <figcaption>Forêt</figcaption>
+</figure>
+
+<script>
+  window.onload = function() {
+    const figures = document.querySelectorAll('figure');
+
+    // Ajouter tabindex à toutes les figures
+    figures.forEach(fig => fig.setAttribute('tabindex', 0));
+
+    // Ajouter survol de la souris
+    figures.forEach(fig => {
+      const img = fig.querySelector('img');
+      fig.addEventListener('mouseover', () => img.classList.add('highlight'));
+      fig.addEventListener('mouseout', () => img.classList.remove('highlight'));
+
+      // Ajouter interaction au clavier
+      fig.addEventListener('focus', () => img.classList.add('highlight'));
+      fig.addEventListener('blur', () => img.classList.remove('highlight'));
+    });
+  };
+</script>
+
+</body>
+</html>
